@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SLCM_CLICK",
+  "version": "1.1.0",
+  "description": "Centang kelas target, konfirmasi, dan kirim IRS dari halaman SLCM yang sudah terbuka.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["https://slcm.ui.ac.id/akademik/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://slcm.ui.ac.id/akademik/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "SLCM_CLICK",
+    "default_popup": "popup.html"
+  }
+}
