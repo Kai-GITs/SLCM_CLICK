@@ -113,8 +113,11 @@ textarea.invalid { border-color: var(--danger); }
 #format-state.valid { color: var(--success); }
 #format-state.invalid { color: var(--danger); }
 
-.toolbar { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 14px; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 14px; }
 .toolbar span { color: var(--muted); font-size: 9px; }
+.toolbar-actions { display: flex; gap: 6px; }
+.save-button { padding: 5px 9px; border: 1px solid var(--navy); color: white; background: var(--navy); cursor: pointer; font-size: 10px; font-weight: 700; }
+.save-button:hover { background: #0b4d80; }
 .secondary-button { padding: 5px 8px; border: 1px solid #aeb9c3; color: #3b4650; background: var(--surface); cursor: pointer; font-size: 10px; }
 .secondary-button:hover { border-color: #6f7d89; }
 

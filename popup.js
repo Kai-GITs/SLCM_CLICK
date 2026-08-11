@@ -3,11 +3,13 @@
 
   const targetInput = document.getElementById("targets");
   const runButton = document.getElementById("run");
+  const saveButton = document.getElementById("save-targets");
   const restoreButton = document.getElementById("restore");
   const openIrsButton = document.getElementById("open-irs");
   const statusBox = document.getElementById("status");
   const targetCount = document.getElementById("target-count");
   const formatState = document.getElementById("format-state");
+  const persistState = document.getElementById("persist-state");
   const tabState = document.getElementById("tab-state");
   const DEFAULT_TARGETS = globalThis.SLCMFIN_DEFAULT_TARGETS || [];
   const IRS_URL = "https://slcm.ui.ac.id/akademik/pengisian-irs?optimized=true";
@@ -51,6 +53,24 @@
     targetInput.classList.toggle("invalid", !valid);
     runButton.disabled = busy || !valid || !activeTabReady;
     return { targets, valid };
+  }
+
+  async function persistTargets(announce = false) {
+    const text = targetInput.value;
+    const targets = parseTargets();
+    persistState.textContent = "Menyimpan…";
+    try {
+      await chrome.storage.local.set({
+        quickTargetsText: text,
+        quickTargets: targets
+      });
+      persistState.textContent = "Tersimpan di Chrome";
+      if (announce) show(`${targets.length} target tersimpan.`, "ok");
+    } catch (error) {
+      persistState.textContent = "Gagal disimpan";
+      if (announce) show(error.message || "Target gagal disimpan.", "error");
+      throw error;
+    }
   }
 
   async function inspectActiveTab() {
@@ -106,7 +126,10 @@
         throw new Error("Buka halaman Isi/Ubah IRS production terlebih dahulu.");
       }
 
-      await chrome.storage.local.set({ quickTargets: validation.targets });
+      await chrome.storage.local.set({
+        quickTargetsText: targetInput.value,
+        quickTargets: validation.targets
+      });
       const result = await sendRun(tab.id, validation.targets);
       if (!result?.ok) throw new Error(result?.reason || "Extension gagal dijalankan.");
       show(
@@ -122,8 +145,12 @@
 
   async function restoreDefaults() {
     targetInput.value = DEFAULT_TARGETS.join("\n");
-    await chrome.storage.local.set({ quickTargets: DEFAULT_TARGETS });
+    await chrome.storage.local.set({
+      quickTargetsText: targetInput.value,
+      quickTargets: DEFAULT_TARGETS
+    });
     validateTargets();
+    persistState.textContent = "Tersimpan di Chrome";
     show("Daftar target dikosongkan.");
   }
 
@@ -132,19 +159,27 @@
     window.close();
   }
 
-  targetInput.addEventListener("input", validateTargets);
+  targetInput.addEventListener("input", () => {
+    validateTargets();
+    void persistTargets().catch(() => {});
+  });
+  saveButton.addEventListener("click", () => void persistTargets(true).catch(() => {}));
   restoreButton.addEventListener("click", restoreDefaults);
   openIrsButton.addEventListener("click", openIrs);
   runButton.addEventListener("click", run);
 
   Promise.all([
-    chrome.storage.local.get("quickTargets"),
+    chrome.storage.local.get(["quickTargetsText", "quickTargets"]),
     inspectActiveTab()
-  ]).then(([{ quickTargets }]) => {
-    const targets = Array.isArray(quickTargets) && quickTargets.length
-      ? quickTargets
-      : DEFAULT_TARGETS;
-    targetInput.value = targets.join("\n");
+  ]).then(([{ quickTargetsText, quickTargets }]) => {
+    if (typeof quickTargetsText === "string") {
+      targetInput.value = quickTargetsText;
+    } else {
+      const targets = Array.isArray(quickTargets) && quickTargets.length
+        ? quickTargets
+        : DEFAULT_TARGETS;
+      targetInput.value = targets.join("\n");
+    }
     validateTargets();
   });
 })();

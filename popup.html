@@ -15,7 +15,7 @@
           <p>IRS course picker</p>
         </div>
       </div>
-      <span class="version">1.2.0</span>
+      <span class="version">1.2.1</span>
     </header>
 
     <main>
@@ -45,8 +45,11 @@
       </section>
 
       <div class="toolbar">
-        <button id="restore" class="secondary-button" type="button">Kosongkan</button>
-        <span>Pilihan tersimpan lokal di Chrome.</span>
+        <div class="toolbar-actions">
+          <button id="save-targets" class="save-button" type="button">Simpan target</button>
+          <button id="restore" class="secondary-button" type="button">Kosongkan</button>
+        </div>
+        <span id="persist-state">Otomatis tersimpan</span>
       </div>
 
       <button id="run" class="run-button" type="button">

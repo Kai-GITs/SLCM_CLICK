@@ -64,6 +64,11 @@ buka alamat langsung di atas sekali lagi.
 
 4. Klik **Centang dan kirim IRS**.
 
+Daftar target otomatis disimpan ke `chrome.storage.local` setiap kali teks
+berubah. Tombol **Simpan target** dapat dipakai untuk konfirmasi manual. Target
+tetap tersedia setelah popup ditutup, extension diminimalkan, Chrome berpindah
+tab/site, atau popup dibuka kembali.
+
 Popup juga menyediakan tombol **Buka IRS** yang membuka alamat langsung tersebut
 di tab baru.
 
