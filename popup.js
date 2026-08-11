@@ -4,18 +4,19 @@
   const targetInput = document.getElementById("targets");
   const runButton = document.getElementById("run");
   const restoreButton = document.getElementById("restore");
+  const openIrsButton = document.getElementById("open-irs");
   const statusBox = document.getElementById("status");
   const targetCount = document.getElementById("target-count");
   const formatState = document.getElementById("format-state");
   const tabState = document.getElementById("tab-state");
   const DEFAULT_TARGETS = globalThis.SLCMFIN_DEFAULT_TARGETS || [];
+  const IRS_URL = "https://slcm.ui.ac.id/akademik/pengisian-irs?optimized=true";
   let busy = false;
   let activeTabReady = false;
 
   function show(message, kind = "") {
     statusBox.className = `status-box ${kind}`.trim();
     statusBox.querySelector("span:last-child").textContent = message;
-    statusBox.querySelector(".status-icon").textContent = kind === "ok" ? "✓" : kind === "error" ? "!" : "i";
   }
 
   function parseTargets() {
@@ -123,11 +124,17 @@
     targetInput.value = DEFAULT_TARGETS.join("\n");
     await chrome.storage.local.set({ quickTargets: DEFAULT_TARGETS });
     validateTargets();
-    show("Daftar target dikembalikan ke nilai awal.");
+    show("Daftar target dikosongkan.");
+  }
+
+  async function openIrs() {
+    await chrome.tabs.create({ url: IRS_URL });
+    window.close();
   }
 
   targetInput.addEventListener("input", validateTargets);
   restoreButton.addEventListener("click", restoreDefaults);
+  openIrsButton.addEventListener("click", openIrs);
   runButton.addEventListener("click", run);
 
   Promise.all([

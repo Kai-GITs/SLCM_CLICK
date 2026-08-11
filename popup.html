@@ -7,77 +7,63 @@
     <link rel="stylesheet" href="popup.css">
   </head>
   <body>
-    <main class="shell">
-      <header class="hero">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" role="img">
-            <path d="M13.2 2 4.7 13.1h6.1L9.9 22l9.4-12.2h-6.6L13.2 2Z"/>
-          </svg>
-        </div>
-        <div class="brand-copy">
-          <div class="eyebrow">SLCM AKADEMIK UI</div>
-          <h1>SLCM_CLICK</h1>
-          <p>Centang kelas dan kirim IRS dengan satu alur terverifikasi.</p>
-        </div>
-        <span class="version">v1.1</span>
-      </header>
-
-      <section id="tab-state" class="tab-state checking" aria-live="polite">
-        <span class="state-dot"></span>
+    <header class="app-header">
+      <div class="product">
+        <span class="ui-mark" aria-hidden="true">UI</span>
         <div>
-          <strong>Memeriksa tab aktif…</strong>
-          <small>Extension hanya berjalan di halaman pengisian IRS production.</small>
+          <h1>SLCM_CLICK</h1>
+          <p>IRS course picker</p>
+        </div>
+      </div>
+      <span class="version">1.1.1</span>
+    </header>
+
+    <main>
+      <section id="tab-state" class="tab-state checking" aria-live="polite">
+        <span class="state-indicator" aria-hidden="true"></span>
+        <div>
+          <strong>Memeriksa tab aktif</strong>
+          <small>Extension hanya berjalan pada halaman pengisian IRS.</small>
         </div>
       </section>
 
-      <section class="targets-card">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">TARGET KELAS</span>
-            <h2>Kode yang akan dipilih</h2>
-          </div>
-          <div class="heading-actions">
-            <span id="target-count" class="count-badge">0 target</span>
-            <button id="restore" class="text-button" type="button">Reset</button>
-          </div>
-        </div>
+      <button id="open-irs" class="link-button" type="button">
+        Buka IRS
+        <span>slcm.ui.ac.id/akademik/pengisian-irs</span>
+      </button>
 
-        <label class="sr-only" for="targets">Kode kelas target, satu per baris</label>
-        <textarea id="targets" spellcheck="false" rows="7" placeholder="801699-3"></textarea>
-        <div class="format-row">
-          <span>Format <code>CLASS_CODE-SKS</code></span>
-          <span id="format-state">Memuat target…</span>
+      <section class="target-section">
+        <div class="section-header">
+          <label for="targets">Target kelas</label>
+          <span id="target-count">0 target</span>
+        </div>
+        <textarea id="targets" spellcheck="false" rows="7" placeholder="801699-3&#10;786997-4"></textarea>
+        <div class="field-meta">
+          <span>Satu baris: <code>CLASS_CODE-SKS</code></span>
+          <span id="format-state">Belum ada target</span>
         </div>
       </section>
 
-      <section class="flow-card" aria-label="Alur otomatis">
-        <div><span>1</span><p><strong>Cocokkan</strong><small>class_code production</small></p></div>
-        <i></i>
-        <div><span>2</span><p><strong>Centang</strong><small>tanpa sleep/scroll</small></p></div>
-        <i></i>
-        <div><span>3</span><p><strong>Konfirmasi</strong><small>submit tepat sekali</small></p></div>
-      </section>
+      <div class="toolbar">
+        <button id="restore" class="secondary-button" type="button">Kosongkan</button>
+        <span>Pilihan tersimpan lokal di Chrome.</span>
+      </div>
 
       <button id="run" class="run-button" type="button">
-        <span class="run-icon" aria-hidden="true">⚡</span>
         <span class="run-copy">
-          <strong>CENTANG + KIRIM IRS</strong>
-          <small>Termasuk dialog konfirmasi “Simpan”</small>
+          <strong>Centang dan kirim IRS</strong>
+          <small>Termasuk konfirmasi Simpan</small>
         </span>
         <span class="arrow" aria-hidden="true">→</span>
       </button>
 
       <div id="status" class="status-box" role="status" aria-live="polite">
-        <span class="status-icon" aria-hidden="true">i</span>
-        <span>Buka halaman IRS yang sudah tidak terblokir, lalu jalankan.</span>
+        <span class="status-label">STATUS</span>
+        <span>Buka halaman IRS, selesaikan verifikasi, lalu jalankan.</span>
       </div>
-
-      <footer>
-        <span>Tidak menyimpan username/password</span>
-        <span>•</span>
-        <span>Production only</span>
-      </footer>
     </main>
+
+    <footer>Tidak membaca username atau password.</footer>
 
     <script src="defaults.js"></script>
     <script src="popup.js"></script>

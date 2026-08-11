@@ -39,22 +39,20 @@
       zIndex: "2147483647",
       width: "min(430px, calc(100vw - 36px))",
       overflow: "hidden",
-      border: "1px solid rgba(255,255,255,.18)",
-      borderRadius: "14px",
+      border: "1px solid #aab6c0",
+      borderLeft: "5px solid #ffd600",
+      borderRadius: "2px",
       color: "white",
       background: "#073b66",
-      boxShadow: "0 12px 32px rgba(0,31,63,.28)",
+      boxShadow: "0 4px 12px rgba(0,31,63,.22)",
       font: "14px Arial,sans-serif"
     });
     hud.innerHTML = `
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px">
-        <div data-role="icon" style="display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:rgba(255,255,255,.15);font-size:18px">⚡</div>
-        <div style="min-width:0;flex:1">
-          <div data-role="title" style="font-weight:800;letter-spacing:.01em;margin-bottom:3px">SLCM_CLICK</div>
-          <div data-role="message" style="line-height:1.42;color:rgba(255,255,255,.92)"></div>
-        </div>
+      <div style="padding:11px 13px">
+        <div data-role="title" style="font-size:11px;font-weight:700;letter-spacing:.04em;margin-bottom:4px">SLCM_CLICK</div>
+        <div data-role="message" style="font-size:12px;line-height:1.4;color:rgba(255,255,255,.92)"></div>
       </div>
-      <div data-role="bar" style="height:3px;background:#ffd600;transform-origin:left"></div>`;
+    `;
     document.body.appendChild(hud);
     return hud;
   }

@@ -1,33 +1,55 @@
 # SLCM_CLICK
 
-Chrome extension kecil untuk memilih kelas target dan mengirim IRS dari halaman
-SLCM Akademik UI yang **sudah terbuka, sudah login, dan tidak terblokir**.
+Chrome extension untuk memilih kelas target dan mengirim IRS dari tab SLCM
+yang sudah siap. Extension tidak melakukan login, logout, polling periode, atau
+bypass Cloudflare.
 
-Extension ini tidak membuka Chrome baru, tidak melakukan login/logout, tidak
-melakukan polling periode, dan tidak mencoba melewati Cloudflare. Seluruh aksi
-terjadi pada tab SLCM production yang sedang Anda buka.
+## Mulai di sini
 
-## Instalasi
+### 1. Download extension
 
-1. Download atau clone folder/repository ini.
-2. Buka `chrome://extensions`.
-3. Aktifkan **Developer mode** di kanan atas.
-4. Klik **Load unpacked**.
-5. Pilih folder yang berisi `manifest.json` ini.
-6. Pin extension **SLCM_CLICK** pada toolbar Chrome.
+1. Pada halaman GitHub ini, klik **Code** → **Download ZIP**.
+2. Extract ZIP. Jangan memilih file ZIP langsung saat memasang extension.
+3. Buka folder hasil extract dan pastikan `manifest.json` terlihat di dalamnya.
 
-Jika halaman IRS sudah terbuka sebelum extension dipasang, reload tidak wajib.
-Popup akan menginjeksi content script saat pertama dijalankan.
+Alternatif dengan Git:
 
-## Cara memakai
+```powershell
+git clone https://github.com/Kai-GITs/SLCM_CLICK.git
+```
 
-1. Login ke SLCM seperti biasa.
-2. Buka langsung:
-   `https://slcm.ui.ac.id/akademik/pengisian-irs?optimized=true`
-3. Pastikan halaman daftar kelas sudah tampil dan verifikasi Cloudflare awal
-   sudah selesai.
-4. Klik icon **SLCM_CLICK**.
-5. Masukkan daftar target. Gunakan satu target per baris dengan format:
+### 2. Tambahkan ke Chrome
+
+1. Ketik `chrome://extensions` pada address bar Chrome lalu tekan Enter.
+2. Aktifkan **Developer mode** di pojok kanan atas.
+3. Klik **Load unpacked**.
+4. Pilih folder `SLCM_CLICK` yang berisi `manifest.json`—bukan ZIP dan bukan
+   folder induknya.
+5. Klik icon puzzle pada toolbar Chrome lalu pin **SLCM_CLICK**.
+
+Setelah mengubah atau memperbarui file extension, kembali ke
+`chrome://extensions` dan klik tombol reload pada kartu SLCM_CLICK.
+
+### 3. Buka IRS melalui alamat langsung
+
+Gunakan atau bookmark alamat berikut. Ini adalah jalur tercepat menuju halaman
+pengisian IRS:
+
+**[Buka pengisian IRS SLCM](https://slcm.ui.ac.id/akademik/pengisian-irs?optimized=true)**
+
+```text
+https://slcm.ui.ac.id/akademik/pengisian-irs?optimized=true
+```
+
+Jika belum login, SLCM dapat mengarahkan Anda ke SSO UI. Selesaikan login dan
+Cloudflare secara manual. Jika setelah login Anda tidak kembali ke halaman IRS,
+buka alamat langsung di atas sekali lagi.
+
+### 4. Jalankan extension
+
+1. Tunggu sampai daftar kelas IRS benar-benar tampil.
+2. Klik icon **SLCM_CLICK**.
+3. Masukkan satu target per baris dengan format:
 
    ```text
    CLASS_CODE-SKS
@@ -40,7 +62,10 @@ Popup akan menginjeksi content script saat pertama dijalankan.
    786997-4
    ```
 
-6. Klik **CENTANG + KIRIM IRS**.
+4. Klik **Centang dan kirim IRS**.
+
+Popup juga menyediakan tombol **Buka IRS** yang membuka alamat langsung tersebut
+di tab baru.
 
 Extension akan menjalankan urutan berikut:
 
