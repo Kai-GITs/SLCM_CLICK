@@ -110,7 +110,7 @@
       const result = await sendRun(tab.id, validation.targets);
       if (!result?.ok) throw new Error(result?.reason || "Extension gagal dijalankan.");
       show(
-        `${result.selected} target dicentang dalam ${result.elapsedMs} ms. Tombol pengajuan dan “Simpan” pada dialog konfirmasi masing-masing diklik tepat sekali.`,
+        `${result.selected} target siap dalam ${result.elapsedMs} ms: ${result.changed} dicentang, ${result.cleared} pilihan lama dibersihkan. Pengajuan dan konfirmasi masing-masing diklik tepat sekali.`,
         "ok"
       );
     } catch (error) {

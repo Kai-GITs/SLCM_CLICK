@@ -71,14 +71,20 @@ Extension akan menjalankan urutan berikut:
 
 1. memastikan tab adalah halaman pengisian IRS production;
 2. menolak state periode tertutup atau Cloudflare yang belum selesai;
-3. mencocokkan setiap target dengan `class_code` dari href
-   `/akademik/class/{class_code}?fromNewTab=true`;
-4. mencentang semua target back-to-back tanpa sleep dan tanpa scroll;
-5. memastikan semua checkbox tetap tercentang;
-6. mengklik tombol **Kirim Pengajuan IRS** tepat sekali;
-7. menunggu dialog **Konfirmasi Pengajuan IRS**;
-8. mengklik tombol **Simpan** di dalam dialog tersebut tepat sekali;
-9. mendeteksi Turnstile submit atau halaman hasil `/course-plan-done`.
+3. mencocokkan setiap target **hanya** dengan `class_code` persis dari href
+   `/akademik/class/{class_code}` dan memvalidasi SKS yang dirender SLCM;
+4. menolak dua target dari `course_code` yang sama karena state SLCM hanya dapat
+   menyimpan satu kelas per mata kuliah;
+5. membersihkan checkbox non-target yang sebelumnya tercentang agar pilihan
+   akhir sama persis dengan daftar target;
+6. mencentang target satu per satu dan memberi Vue dua giliran microtask setelah
+   setiap klik—tanpa timer, sleep, network wait, atau scroll;
+7. memverifikasi setiap klik langsung dan memindai ulang seluruh seleksi setelah
+   render berikutnya;
+8. mencari ulang lalu mengklik tombol **Kirim Pengajuan IRS** tepat sekali;
+9. menunggu dialog **Konfirmasi Pengajuan IRS** secara event-driven;
+10. mengklik tombol **Simpan** di dalam dialog tersebut tepat sekali;
+11. mendeteksi Turnstile submit atau halaman hasil `/course-plan-done`.
 
 Jika Turnstile muncul setelah konfirmasi, selesaikan secara manual. Extension
 tidak mengklik ulang tombol pengajuan atau tombol konfirmasi.
@@ -102,7 +108,11 @@ SLCM_CLICK berhenti sebelum konfirmasi final apabila:
 - tombol final tidak ditemukan atau masih disabled;
 - hanya tombol **Simpan Draf** yang tersedia;
 - target tidak ditemukan, ambigu, duplikat, atau checkbox disabled;
+- SKS target berbeda dari SKS yang dirender SLCM;
 - dua target mengarah ke checkbox yang sama;
+- dua target berasal dari `course_code` yang sama;
+- pilihan non-target tercentang tetapi tidak dapat dibersihkan;
+- Vue menolak/mengganti state checkbox atau struktur DOM berubah;
 - ada target yang tidak tetap tercentang setelah state Vue diperbarui;
 - dialog konfirmasi production tidak muncul atau struktur/teksnya berubah.
 
@@ -125,8 +135,10 @@ Validasi dilakukan terhadap production dan snapshot pre-production SLCM pada
 Saat validasi terakhir, production masih berada pada state periode tertutup,
 sehingga tidak ada POST nyata yang dikirim. Kontrak form terbuka diverifikasi
 dari bundle production aktif, snapshot DOM pre-production, serta simulasi DOM
-production-like. Test mencakup 500 baris, target ambigu, draft-only, periode
-tertutup, dua tahap konfirmasi, Turnstile submit, dan pencegahan double-click.
+production-like. Test mencakup 500 baris, urutan microtask per klik, SKS salah,
+target kosong, dua kelas satu mata kuliah, pilihan lama, checkbox disabled,
+penolakan state Vue, draft-only, periode tertutup, dua tahap konfirmasi,
+Turnstile submit, dan pencegahan double-click.
 
 ## Privasi
 
